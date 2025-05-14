@@ -49,9 +49,11 @@
 
   <div class="section">
     <h2>Cambios o extensiones para crear y gestionar virtual threads</h2>
-    <p>- La JVM ha extendido su scheduler para soportar la creación y gestión de virtual threads, permitiendo que se creen rápidamente y se gestionen con bajo <em>overhead</em> de memoria.</p>
-    <p>- Se introdujo el concepto de <strong>Scoped Values</strong> para adaptar funcionalidades como <code>ThreadLocal</code> a este nuevo modelo de concurrencia.</p>
-    <p>- El modelo de programación sigue siendo similar al de los hilos tradicionales, facilitando la adopción, pero con mejoras en la eficiencia y escalabilidad.</p>
+    <ul>    
+    <li>La JVM ha extendido su scheduler para soportar la creación y gestión de virtual threads, permitiendo que se creen rápidamente y se gestionen con bajo <em>overhead</em> de memoria.</li>
+    <li>Se introdujo el concepto de <strong>Scoped Values</strong> para adaptar funcionalidades como <code>ThreadLocal</code> a este nuevo modelo de concurrencia.</li>
+    <li>El modelo de programación sigue siendo similar al de los hilos tradicionales, facilitando la adopción, pero con mejoras en la eficiencia y escalabilidad.</li>
+    </ul>
   </div>
 
   <div class="section">
@@ -59,22 +61,29 @@
     <p>La concurrencia estructurada es una propuesta para organizar la ejecución concurrente de manera jerárquica y controlada, facilitando la gestión y el manejo de errores en programas concurrentes. En el contexto de virtual threads, structured concurrency permite agrupar virtual threads y manejar su ciclo de vida de forma coherente, mejorando la legibilidad y robustez del código concurrente.</p>
   </div>
 
-  <div class="section">
-    <h2>Ventajas y desventajas de los Virtual Threads</h2>
-    <h3>Ventajas:</h3>
-    <ul>
-      <li><strong>Escalabilidad masiva:</strong> Permiten manejar millones de hilos simultáneos sin saturar los recursos del sistema operativo.</li>
-      <li><strong>Reducción de overhead:</strong> Creación y gestión de hilos mucho más rápida y ligera que los platform threads tradicionales.</li>
-      <li><strong>Mejor manejo de bloqueos:</strong> Al desmontar virtual threads en operaciones bloqueantes, se optimiza el uso de carrier threads y se mejora el rendimiento en aplicaciones I/O intensivas.</li>
-      <li><strong>Simplicidad:</strong> Se puede usar la misma API de hilos tradicional, facilitando su adopción.</li>
-    </ul>
-    <h3>Desventajas:</h3>
-    <ul>
-      <li><strong>No optimizado para tareas de CPU intensivas:</strong> Cuando los virtual threads ejecutan procesos largos de CPU, se necesitan más carrier threads, lo que puede limitar la escalabilidad.</li>
-      <li><strong>Complejidad en debugging y profiling:</strong> Al ser gestionados internamente por la JVM, puede ser más complejo rastrear problemas en la concurrencia.</li>
-      <li><strong>Dependencia de la JVM:</strong> Actualmente es una característica específica de Java (aunque otros lenguajes están explorando ideas similares), lo que limita su uso fuera de este ecosistema.</li>
-    </ul>
-  </div>
+  <h2>Ventajas y desventajas de los Virtual Threads</h2>
+<table border="1">
+  <tr>
+    <th>Ventajas</th>
+    <th>Desventajas</th>
+  </tr>
+  <tr>
+    <td>Permiten manejar millones de hilos sin saturar los recursos del sistema operativo.</td>
+    <td>No están optimizados para tareas intensivas de CPU; podrían requerir muchos carrier threads.</td>
+  </tr>
+  <tr>
+    <td>Creación y gestión de hilos mucho más rápida y ligera que los hilos tradicionales.</td>
+    <td>Puede ser más complejo hacer debugging o profiling debido a su gestión interna por la JVM.</td>
+  </tr>
+  <tr>
+    <td>Mejor manejo de bloqueos al liberar carrier threads en operaciones bloqueantes.</td>
+    <td>Son una característica exclusiva de Java, lo que limita su uso fuera de este ecosistema.</td>
+  </tr>
+  <tr>
+    <td>Facilitan la adopción al mantener una API similar a la de los hilos tradicionales.</td>
+    <td>Aunque simplifican el modelo de concurrencia, aún requieren conocimientos sobre sincronización y estados.</td>
+  </tr>
+</table>
 
   <div class="section">
     <h2>Escenarios ideales para su uso</h2>
@@ -100,8 +109,22 @@
     <p><!-- Aquí puedes insertar tu propia opinión --> </p>
   </div>
 
-</body>
-</html>
+
+
+
+<h2>Bibliografía</h2>
+  <ul>
+    <li>4SoftwareDevelopers. (s/f). <em>🤯 Java 21: Los Virtual Threads vienen a cambiarlo todo</em>. <a href="https://www.youtube.com/watch?v=s-eodI31EpA" target="_blank">YouTube</a>.</li>
+    <li>Cabillas, N. (2025, enero 21). <em>Hilos virtuales VS Hilos tradicionales en Java 21</em>. <a href="https://blog.kairosds.com/hilos-virtuales-vs-hilos-tradicionales-un-analisis-de-rendimiento-en-java-21/">Blog de Kairós</a>.</li>
+    <li>de Daniel, V. M. C. (s/f). <em>Ventajas de Virtual Threads en Java 21</em>. <a href="https://www.paradigmadigital.com/dev/ventajas-virtual-threads-java-21/">Paradigmadigital.com</a>.</li>
+    <li>de la Noguera, E. M. (2024, febrero 26). <em>Spring Boot - Tomcat con virtual threads versus Reactor Netty</em>. <a href="https://diy.elmolidelanoguera.com/2024/02/spring-boot-virtual-threads-versus.html">Elmolidelanoguera.com</a>.</li>
+    <li>Límaco, D. S. (2024, septiembre 27). <em>¿Qué son los Virtual Threads?</em> <a href="https://www.apuntesdejava.com/2024/09/que-son-los-virtual-threads.html">Apuntesdejava.com</a>.</li>
+    <li><em>O que é Java Virtual Threads</em>. (s/f). <a href="https://ikenet.com.br/glossario/o-que-e-java-virtual-threads/">Portal Ikenet</a>.</li>
+    <li>Thread, 1. 1qué E. S. (s/f). <em>1 HILOS (THREADS) EN JAVA</em>. <a href="https://www.infor.uva.es/~fdiaz/sd/doc/hilos">Uva.es</a>.</li>
+    <li>Torres, J. A. J. (2024, mayo 2). <em>Virtual Threads en Quarkus</em>. <a href="https://adictosaltrabajo.com/2024/05/02/virtual-threads-en-quarkus/">Adictos al trabajo</a>.</li>
+    <li><em>Virtual Threads: Hebras virtuales ligeras</em>. (s/f). <a href="https://www.altia.es/es/sobre-altia/actualidad/noticias/virtual-threads">Altia.es</a>.</li>
+    <li>Yoandy. (2025, marzo 21). <em>Virtual Threads ahora más escalables, el pinning ha sido resuelto</em>. <a href="https://sacavix.substack.com/p/virtual-threads-ahora-mas-escalables">SACAViX’s Substack</a>.</li>
+  </ul>
 
 
 

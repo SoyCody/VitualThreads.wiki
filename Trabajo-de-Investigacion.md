@@ -2,9 +2,7 @@
   <img src="https://github.com/user-attachments/assets/04ff0454-6ae3-43cf-a9f4-2adfe43aff47" alt="Logo UTPL" width="200"/>
 </p>
 <h1 align="center">Programacion Avanzada</h1>
-<h1 align="center">Trabajo de Investigacion</h1>
-
-  <h1>Virtual Threads en Java</h1>
+<h1 align="center">Virtual Threads en Java</h1>
 
   <p>Los Virtual Threads en Java son una innovación que permite manejar una gran cantidad de tareas concurrentes de forma eficiente y ligera, superando las limitaciones de los hilos tradicionales o <em>platform threads</em> (hilos del sistema operativo).</p>
 

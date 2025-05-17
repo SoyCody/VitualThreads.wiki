@@ -6,13 +6,10 @@
 
   <p>Los Virtual Threads en Java son una innovación que permite manejar una gran cantidad de tareas concurrentes de forma eficiente y ligera, superando las limitaciones de los hilos tradicionales o <em>platform threads</em> (hilos del sistema operativo).</p>
 
-  <div class="section">
-    <h2>Explicación general de los Virtual Threads</h2>
-    <p>Un Virtual Thread es un hilo ligero gestionado por la JVM y no está mapeado 1 a 1 con un hilo del sistema operativo, a diferencia de los platform threads tradicionales que sí lo están. La JVM orquesta la ejecución de estos hilos virtuales mediante un mecanismo de <strong>mount</strong> y <strong>unmount</strong> sobre los hilos de plataforma, llamados <em>carrier threads</em>. Cuando un virtual thread realiza una operación bloqueante (como I/O), se desmonta del carrier thread para liberar ese hilo de plataforma y permitir que otro virtual thread se ejecute. Internamente, la gestión se apoya en un <code>ForkJoinPool</code> que distribuye los virtual threads entre los carrier threads disponibles, lo que permite crear y manejar miles o millones de hilos virtuales sin saturar los recursos del sistema.</p>
-  </div>
+<h2>Explicación general de los Virtual Threads</h2>
+<p>Un Virtual Thread es un hilo ligero gestionado por la JVM y no está mapeado 1 a 1 con un hilo del sistema operativo, a diferencia de los platform threads tradicionales que sí lo están. La JVM orquesta la ejecución de estos hilos virtuales mediante un mecanismo de <strong>mount</strong> y <strong>unmount</strong> sobre los hilos de plataforma, llamados <em>carrier threads</em>. Cuando un virtual thread realiza una operación bloqueante (como I/O), se desmonta del carrier thread para liberar ese hilo de plataforma y permitir que otro virtual thread se ejecute. Internamente, la gestión se apoya en un <code>ForkJoinPool</code> que distribuye los virtual threads entre los carrier threads disponibles, lo que permite crear y manejar miles o millones de hilos virtuales sin saturar los recursos del sistema.</p>
 
-  <div class="section">
-    <h2>Conceptos fundamentales</h2>
+<h2>Conceptos fundamentales</h2>
     <table>
       <tr>
         <th>Concepto</th>
@@ -43,7 +40,7 @@
         <td>Al liberar carrier threads durante bloqueos, se mejora la escalabilidad y el uso eficiente de recursos.</td>
       </tr>
     </table>
-  </div>
+
 
   <div class="section">
     <h2>Cambios o extensiones para crear y gestionar virtual threads</h2>
@@ -104,7 +101,7 @@
 
   <div class="section">
     <h2>Opinión personal sobre el futuro de la propuesta</h2>
-    <p><!-- Aquí puedes insertar tu propia opinión --> </p>
+    <p>En conclusión, para poder crear un programa el cual brinde la mejor experiencia al usuario es necesario dominar y utilizar las dos metodologías, esto dependiendo el propósito y el área en el que queremos emplear el tema de Hilos, por que?. Pues no es lo mismo usar hilos para procesar dos o tres datos importantes y pesados a cuando se necesite miles de microservicios ejecutándose mientras el usuario explora libremente nuestro software. Este nuevo tema refuerza conocimientos de cómo funcionan las cosas dentro de un programa inmenso.<br>En el apartado de la implementación de código solamente se cambia la llamada al hilo, esto parece ser tan insignificante pero por detrás se ejecuta de una manera mas estable y ágil.</p>
   </div>
 
 
